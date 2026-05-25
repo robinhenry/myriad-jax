@@ -28,12 +28,12 @@ from typing import NamedTuple
 import chex
 import jax
 import jax.numpy as jnp
+from crn_jax.gillespie import simulate_interval
+from crn_jax.kinetics import hill_function, sample_lognormal
 from flax import struct
 from jax import Array
 
 from myriad.core.types import PRNGKey
-from myriad.envs.bio.gillespie import step_gillespie_interval
-from myriad.physics import hill_function, sample_lognormal
 
 
 class PhysicsState(NamedTuple):
@@ -273,14 +273,18 @@ def step_physics(
     Returns:
         Next physical state after simulating until interval end
     """
-    return step_gillespie_interval(
-        key,
-        state,
-        action,
-        params,
-        config,
-        compute_propensities_fn=compute_propensities,
+
+    def propensities(s: PhysicsState, u: Array) -> Array:
+        return compute_propensities(s, u, params)
+
+    return simulate_interval(
+        key=key,
+        state=state,
+        input=action,
+        timestep=config.timestep_minutes,
+        max_steps=config.max_gillespie_steps,
+        compute_propensities_fn=propensities,
         apply_reaction_fn=apply_reaction,
-        previous_action=previous_action,
+        previous_input=previous_action,
         interval_start=interval_start,
     )
