@@ -749,14 +749,14 @@ toml = ["tomli ; python_full_version <= \"3.11.0a6\""]
 
 [[package]]
 name = "crn-jax"
-version = "0.3"
+version = "0.3.1"
 description = "Chemical reaction networks in JAX: GPU-parallel stochastic simulations."
 optional = false
 python-versions = ">=3.11"
 groups = ["main"]
 files = [
-    {file = "crn_jax-0.3-py3-none-any.whl", hash = "sha256:47a02bc579faed00ae1e03b34525624814f601c51bec0adcaa93c6ea57605d87"},
-    {file = "crn_jax-0.3.tar.gz", hash = "sha256:54bc8f3d8be176a3fa83d38eef632821170ab9b48e7bb83e8eab3ab7e27abe65"},
+    {file = "crn_jax-0.3.1-py3-none-any.whl", hash = "sha256:0a246a8a0615670e4bb33f609b142b5d62caeec64e544dc94baec4f664b264e4"},
+    {file = "crn_jax-0.3.1.tar.gz", hash = "sha256:47ab71cb73a063f8d00da1d35b50d8f3d32a778761c91e9dbf45f3e8f9299bbd"},
 ]
 
 [package.dependencies]
@@ -5375,4 +5375,4 @@ type = ["pytest-mypy (>=1.0.1) ; platform_python_implementation != \"PyPy\""]
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.11"
-content-hash = "a61006fd72286a48e300aa6abac486d495fa1e98e2fa526a6b46ba6412c9b66d"
+content-hash = "125cb764ccc8d5892fda08f79159dea3b8e9cd11381e98978d2ffba6809dec78"
