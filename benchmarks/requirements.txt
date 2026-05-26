@@ -3,4 +3,4 @@ matplotlib>=3.7.0
 
 # Library comparisons (optional)
 gymnax>=0.0.9  # For Gymnax comparison
-gymnasium>=1.2.3  # For Gymnasium comparison
+gymnasium>=1.3.0  # For Gymnasium comparison
